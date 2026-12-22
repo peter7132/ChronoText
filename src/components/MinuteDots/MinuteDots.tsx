@@ -1,25 +1,15 @@
-import type { CSSProperties } from 'react';
-
 import './MinuteDots.css';
 
 interface MinuteDotsProps {
     extraMinutes: number;
-    activeColor: string;
-    brightness: number;
 }
 
 export function MinuteDots({
-    extraMinutes,
-    activeColor,
-    brightness,
+    extraMinutes
 }: MinuteDotsProps) {
-    const dotsStyle = {
-        '--active-color': activeColor,
-        '--active-brightness': brightness / 100,
-    } as CSSProperties;
 
     return (
-        <div className="minute-dots" style={dotsStyle}>
+        <div className="minute-dots">
             {Array.from({ length: 4 }, (_, index) => (
                 <span
                     key={index}
