@@ -11,10 +11,12 @@
     background-color: #383836;
 
     transition: background-color 200ms ease,
-                box-shadow 200ms ease;
+                box-shadow 200ms ease,
+                opacity 200ms ease;
 }
 
 .minute-dots__dot--active {
-    background-color: #fff1d5;
-    box-shadow: 0 0 8px rgba(255, 241, 213, 0.35);
+    background-color: var(--active-color);
+    box-shadow: 0 0 8px var(--active-color);
+    opacity: var(--active-brightness);
 }

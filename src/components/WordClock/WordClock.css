@@ -25,10 +25,12 @@
     color: #383836;
 
     transition: color 200ms ease,
-                text-shadow 200ms ease;
+                text-shadow 200ms ease,
+                opacity 200ms ease;
 }
 
 .word-clock__letter--active {
-    color: #fff1d5;
-    text-shadow: 0 0 8px rgba(255, 241, 213, 0.35);
+    color: var(--active-color);
+    text-shadow: 0 0 10px var(--active-color);
+    opacity: var(--active-brightness);
 }
