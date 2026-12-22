@@ -41,3 +41,9 @@ export interface ClockResult {
     extraMinutes: number;
     digitalTime: string;
 }
+
+export interface WordPosition {
+    row: number;
+    column: number;
+    length: number;
+}

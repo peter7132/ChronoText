@@ -1,0 +1,9 @@
+.digital-clock {
+    font-family: monospace;
+    font-size: 28px;
+    font-weight: 400;
+    letter-spacing: 4px;
+    font-variant-numeric: tabular-nums;
+
+    color: #fff1d5;
+}
