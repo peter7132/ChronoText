@@ -4,6 +4,14 @@ A customizable word clock that displays time through illuminated letters instead
 
 Built with React and TypeScript, ChronoText combines minimalist design, real-time updates, and customizable preferences.
 
+## Live Demo
+
+[Try ChronoText](https://peter7132.github.io/ChronoText/)
+
+## Preview
+
+![ChronoText preview](docs/preview.png)
+
 ## Features
 
 - Real-time word clock in Spanish.
