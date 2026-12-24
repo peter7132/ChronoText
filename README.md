@@ -1,75 +1,95 @@
-# React + TypeScript + Vite
+# ChronoText
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A customizable word clock that displays time through illuminated letters instead of traditional clock hands.
 
-Currently, two official plugins are available:
+Built with React and TypeScript, ChronoText combines minimalist design, real-time updates, and customizable preferences.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Features
 
-## React Compiler
+- Real-time word clock in Spanish.
+- Natural and direct time expression formats.
+- Four minute indicators for additional precision.
+- Optional digital clock.
+- Customizable illumination color and brightness.
+- Persistent preferences using localStorage.
+- Fullscreen mode.
+- Responsive design for desktop, tablet, and mobile devices.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Tech Stack
 
-## Expanding the ESLint configuration
+- React
+- TypeScript
+- Vite
+- CSS Grid
+- Vitest
+- ESLint
+- GitHub Actions
+- GitHub Pages
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## Architecture
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+The project separates clock logic, presentation, state management, and data validation.
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
+```text
+src/
+├── components/    # User interface components
+├── core/          # Clock engine and validation
+├── hooks/         # State and browser integrations
+└── types/         # TypeScript models
 ```
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
+## Getting Started
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+### Install dependencies
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
+```bash
+npm ci
 ```
+
+### Start development server
+
+```bash
+npm run dev
+```
+
+### Run unit tests
+
+```bash
+npm run test:run
+```
+
+### Run lint
+
+```bash
+npm run lint
+```
+
+### Build for production
+
+```bash
+npm run build
+```
+
+## Testing
+
+The project includes 73 unit tests covering clock calculations, time expressions, letter mapping, and settings validation.
+
+## CI/CD
+
+GitHub Actions automates dependency installation, linting, testing, building, and deployment to GitHub Pages.
+
+## Roadmap
+
+- [x] Web-based word clock
+- [x] Customizable appearance
+- [x] Persistent preferences
+- [x] Responsive design
+- [x] Automated testing
+- [ ] Android live wallpaper
+- [ ] Physical word clock powered by ESP32
+
+## Author
+
+Developed by Pedro Luengo Vásquez.
+
+[LinkedIn](https://www.linkedin.com/in/pedro-luengo-vasquez/)
