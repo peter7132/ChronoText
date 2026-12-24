@@ -1,18 +1,18 @@
 import type { ClockWord, WordPosition } from '../types/clock';
 
 export const LETTER_MATRIX = [
-    'ESONXLASXUNA',
-    'DOSTRESXXXXX',
-    'CUATROCINCOX',
-    'SEISXSIETEXX',
-    'OCHONUEVEXXX',
+    'ESONALASRUNA',
+    'DOSTRESALMER',
+    'CUATROCINCOS',
+    'SEISASIETERO',
+    'OCHONUEVETAL',
     'DIEZONCEDOCE',
     'YMENOSVEINTE',
     'QUINCECUARTO',
     'TREINTAMEDIA',
     'CUARENTADIEZ',
-    'CINCUENTAXYX',
-    'VEINTICINCOX'
+    'CINCUENTARYA',
+    'VEINTICINCOL'
 ] as const;
 
 export const WORD_POSITIONS: Readonly<Record<ClockWord, WordPosition>> = {

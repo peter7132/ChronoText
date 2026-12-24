@@ -64,7 +64,7 @@ export function Settings({
                 />
             </label>
 
-            <label>
+            <label className="settings__checkbox">
                 <input
                     type="checkbox"
                     checked={settings.showMinuteDots}
@@ -78,7 +78,7 @@ export function Settings({
                 Mostrar puntos
             </label>
 
-            <label>
+            <label className="settings__checkbox">
                 <input
                     type="checkbox"
                     checked={settings.showDigitalClock}
