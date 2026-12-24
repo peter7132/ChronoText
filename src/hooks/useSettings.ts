@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { DEFAULT_SETTINGS } from '../types/settings';
 import type { ClockSettings } from '../types/settings';
+import { validateSettings } from '../core/settingsValidator';
 
 const STORAGE_KEY = 'chronotext-settings';
 
@@ -12,10 +13,7 @@ function loadSettings(): ClockSettings {
             return { ...DEFAULT_SETTINGS };
         }
 
-        return {
-            ...DEFAULT_SETTINGS,
-            ...JSON.parse(storedSettings),
-        };
+        return validateSettings(JSON.parse(storedSettings));
     } catch {
         return { ...DEFAULT_SETTINGS };
     }
@@ -26,10 +24,14 @@ export function useSettings() {
         useState<ClockSettings>(loadSettings);
 
     useEffect(() => {
-        localStorage.setItem(
-            STORAGE_KEY,
-            JSON.stringify(settings)
-        );
+        try {
+            localStorage.setItem(
+                STORAGE_KEY,
+                JSON.stringify(settings)
+            );
+        } catch (error) {
+            console.warn('Unable to save clock settings:', error);
+        }
     }, [settings]);
 
     function updateSettings(changes: Partial<ClockSettings>) {
